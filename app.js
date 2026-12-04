@@ -71,7 +71,6 @@ let mode = 'one';
 let period = null;
 let drawn = [];
 let activeModeButton;
-let galleryAllBack = false;
 
 // DOM refs
 const grid = byId('grid');
@@ -111,6 +110,7 @@ function nakshatraSymbolMarkup(nakIndex) {
 function tarotFrontMarkup(card) {
   const nak = getNak(card.nakIndex);
   const isWhite = nak.tibetanColor === 'အဖြူရောင်';
+  const reading = [card.padaText, nak.general, nak.tantraYatra].join(' ');
 
   return `
   <article class="tarot-face tarot-front${isWhite ? ' is-white-border' : ''}"
@@ -120,28 +120,8 @@ function tarotFrontMarkup(card) {
         <span class="tarot-code">${esc(card.code)}</span>
       </div>
 
-      <div class="tarot-title-wrap">
-        <h3 class="tarot-nak">${esc(card.nakName)}</h3>
-        <span class="tarot-pada">${esc(card.padaName)}</span>
-      </div>
-
       ${nakshatraSymbolMarkup(card.nakIndex)}
-
-      <div class="tarot-section is-pada">
-        <span class="tarot-section-label">✦ ${esc(card.padaName)} အဟော</span>
-        <p>${esc(card.padaText)}</p>
-      </div>
-
-      <div class="tarot-section">
-        <span class="tarot-section-label">နက္ခတ်အထွေထွေ အဟော</span>
-        <p>${esc(nak.general)}</p>
-      </div>
-
-      <div class="tarot-section is-yatra">
-        <span class="tarot-section-label">တန်တြယတြာ</span>
-        <p>${esc(nak.tantraYatra)}</p>
-      </div>
-
+      <p class="tarot-reading">${esc(reading)}</p>
     </div>
   </article>
   `;
@@ -366,7 +346,7 @@ function renderGallery() {
   container.replaceChildren();
   const frag = document.createDocumentFragment();
   for (const c of list) {
-    frag.append(createFullTarotCard(c.serial - 1, { startFlipped: galleryAllBack }));
+    frag.append(createFullTarotCard(c.serial - 1));
   }
   container.append(frag);
 }
@@ -397,11 +377,5 @@ shuffleBtn.onclick = shuffle;
 
 byId('gallery-search').addEventListener('input', renderGallery);
 byId('gallery-nak').addEventListener('change', renderGallery);
-byId('gallery-flip-all').onclick = () => {
-  galleryAllBack = !galleryAllBack;
-  byId('gallery-flip-all').textContent = galleryAllBack ? 'ရှေ့မျက်နှာ (အဟောများ)' : 'နောက်ကျော (ရွှေဆနွင်းကွက်)';
-  byId('gallery-cards').querySelectorAll('.tarot-card-scene').forEach(el => setCardFace(el, galleryAllBack));
-};
-
 sizeCardsToTallestReading();
 initGalleryFilters();
