@@ -100,25 +100,33 @@ function renderDeck() {
     [order[i], order[j]] = [order[j], order[i]];
   }
 
-  const cardsPerFan = 12;
+  const outerCount = 64;
   const deck = document.createDocumentFragment();
-  for (let start = 0; start < order.length; start += cardsPerFan) {
-    const fan = document.createElement('div');
-    fan.className = 'deck-fan';
-    for (const [offset, cardIdx] of order.slice(start, start + cardsPerFan).entries()) {
-      const distance = offset - (cardsPerFan - 1) / 2;
+  const rings = [
+    { name: 'outer', cards: order.slice(0, outerCount), offset: 0 },
+    { name: 'inner', cards: order.slice(outerCount), offset: outerCount },
+  ];
+  for (const { name, cards, offset } of rings) {
+    const ring = document.createElement('div');
+    ring.className = `deck-ring ${name}`;
+    for (const [index, cardIdx] of cards.entries()) {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'deck-card gold-sanwin';
-      button.style.setProperty('--tilt', `${distance * 2.1}deg`);
-      button.style.setProperty('--drop', `${distance ** 2 * .36}px`);
-      button.setAttribute('aria-label', `ကတ် ${toMyNum(start + offset + 1)} ဆွဲရန်`);
+      button.style.setProperty('--angle', `${index * 360 / cards.length}deg`);
+      button.setAttribute('aria-label', `ကတ် ${toMyNum(offset + index + 1)} ဆွဲရန်`);
       button.onclick = () => openResult(cardIdx);
-      fan.append(button);
+      ring.append(button);
     }
-    deck.append(fan);
+    deck.append(ring);
   }
-  grid.classList.add('deck-spread');
+
+  const center = document.createElement('span');
+  center.className = 'deck-center';
+  center.setAttribute('aria-hidden', 'true');
+  center.textContent = toMyNum(CARDS.length);
+  deck.append(center);
+  grid.classList.add('deck-wheel');
   grid.replaceChildren(deck);
   statusEl.textContent = 'မှောက်ထားတဲ့ ကတ်တွေထဲက စိတ်ကြိုက် တစ်ကတ် ဆွဲပါ။';
 }
@@ -130,7 +138,7 @@ function shuffle() {
     shuffleBtn.disabled = false;
     return;
   }
-  grid.classList.remove('deck-spread');
+  grid.classList.remove('deck-wheel');
   grid.replaceChildren();
   shuffleBtn.disabled = true;
   statusEl.textContent = 'ကတ် (၁၀၈) ချပ် မွှေနေပါသည်…';

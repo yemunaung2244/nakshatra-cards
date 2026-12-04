@@ -76,44 +76,74 @@ h1 { margin: 0 0 14px; color: var(--purple-deep); font-size: 1.5rem; }
   .shuffle-card { animation: none; transform: translateX(-50%) translateY(calc(var(--depth) * -.38px)); }
 }
 
-/* Face-down cards overlap in shallow fans. */
-.deck-spread {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
-  gap: 12px;
-  margin-top: 12px;
-}
-.deck-fan {
-  display: flex;
-  justify-content: center;
-  padding: 17px 10px 22px;
-  isolation: isolate;
-  border-radius: 16px;
-  background: #ece5f8;
-}
-.deck-card {
+/* The card backs sit in two concentric rings. */
+.deck-wheel {
   position: relative;
-  flex: 0 0 10%;
-  min-width: 0;
-  min-height: 48px;
-  aspect-ratio: 2 / 3;
-  padding: 0;
-  border: 1px solid var(--gold-bright);
-  border-radius: 5px;
-  box-shadow: 0 3px 7px #141a3455;
-  transform: translateY(var(--drop)) rotate(var(--tilt));
+  container-type: inline-size;
+  isolation: isolate;
+  width: min(100%, 420px);
+  aspect-ratio: 1;
+  margin: 12px auto 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #e2d5f8, #f7f4ff 72%);
 }
-.deck-card + .deck-card { margin-inline-start: -2%; }
-.deck-card:hover:not(:disabled),
-.deck-card:focus-visible {
+.deck-ring {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  animation: deck-spin 54s linear infinite;
+}
+.deck-ring.outer { --radius: 42cqi; }
+.deck-ring.inner {
+  --radius: 26cqi;
+  animation-duration: 40s;
+  animation-direction: reverse;
+}
+.deck-wheel:focus-within .deck-ring { animation-play-state: paused; }
+@media (hover: hover) {
+  .deck-wheel:hover .deck-ring { animation-play-state: paused; }
+}
+@keyframes deck-spin { to { transform: rotate(1turn); } }
+
+button.deck-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6.5cqi;
+  height: 10cqi;
+  min-height: 0;
+  padding: 0;
+  pointer-events: auto;
+  border: 1px solid var(--gold-bright);
+  border-radius: 4px;
+  box-shadow: 0 2px 5px #141a3455;
+  transform: translate(-50%, -50%) rotate(var(--angle)) translateY(calc(-1 * var(--radius)));
+}
+button.deck-card:hover:not(:disabled),
+button.deck-card:focus-visible {
   z-index: 1;
   background-color: #262a48;
   border-color: var(--gold-bright);
   outline: 2px solid var(--purple);
   outline-offset: 2px;
-  transform: translateY(-8px) rotate(var(--tilt));
+}
+button.deck-card:active:not(:disabled) {
+  transform: translate(-50%, -50%) rotate(var(--angle)) translateY(calc(-1 * var(--radius))) scale(.94);
+}
+.deck-center {
+  position: absolute;
+  inset: 42%;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  color: var(--purple-deep);
+  background: #fff9e8;
+  font-weight: 800;
 }
 @media (prefers-reduced-motion: reduce) {
+  .deck-ring { animation: none; }
   .deck-card, .tarot-card-inner { transition: none !important; }
 }
 
