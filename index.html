@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#dff3ff">
+  <meta name="description" content="နက္ခတ် ၂၇ လုံး × ပါဒ် ၄ ခု = နက္ခတ်ကတ် (၁၀၈) ချပ် — တားရော့ကတ်စနစ်ဖြင့် ကတ်ဆွဲဟောပြောခြင်း၊ ပါဒ်အဟောများ၊ တန်တြယတြာနှင့် တိဗက်မူအရောင်များ">
+  <title>နက္ခတ်ကတ် (၁၀၈) ချပ် · MinAstro</title>
+  <link rel="stylesheet" href="style.css?v=1">
+  <script type="module" src="app.js?v=1"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell nav">
+      <a class="brand" href="#draw">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>နက္ခတ်ကတ် (၁၀၈)</span>
+        <span class="brand-sub">· MinAstro</span>
+      </a>
+      <div class="nav-actions">
+        <button type="button" id="quick-random-btn" class="save-chart-link">✦ ၁ ကတ်ဆွဲ</button>
+        <button type="button" id="print-cards-btn" class="save-chart-link">ပရင့်ထုတ်ရန်</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell app-main">
+    <section class="hero">
+      <div class="hero-emblem" aria-hidden="true">
+        <div class="hero-mini-card">
+          <span>၁၀၈</span>
+          <small>နက္ခတ်ကတ်</small>
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow">နက္ခတ် (၂၇) လုံး × ပါဒ် (၄) ခု · တားရော့ကတ်စနစ်</p>
+        <h1>နက္ခတ်ကတ် (၁၀၈) ချပ်</h1>
+        <p>နက္ခတ်ပါဒ်ဟောများ အပြည့်အစုံ၊ နက္ခတ်ကောင်းကျိုးရစေသော အောက်ခံရောင်၊ တိဗက်မူ ဘေးဘောင်ကွက်၊ တန်တြယတြာ နှင့် ရွှေရောင် ဆနွင်းအကွက် နောက်ကျောဒီဇိုင်း</p>
+      </div>
+    </section>
+
+    <nav class="mode-tabs" aria-label="နက္ခတ်ကတ် မီနူး">
+      <a href="#draw" data-tab="draw" aria-current="page">ကတ်ဆွဲရန်</a>
+      <a href="#deck" data-tab="deck">ကတ် (၁၀၈) ချပ်</a>
+      <a href="#saved" data-tab="saved">မှတ်တမ်း <span id="saved-count-badge" class="tab-count">၀</span></a>
+      <a href="#guide" data-tab="guide">ကျမ်းပါလမ်းညွှန်</a>
+    </nav>
+
+    <!-- TAB 1: DRAW CARDS (TAROT MODE) -->
+    <section id="panel-draw">
+      <div class="panel controls draw-controls">
+        <div class="draw-header-row">
+          <div>
+            <h2>တားရော့ကတ်ဆွဲ ဟောပြောရန်</h2>
+            <p class="hint">စိတ်ကို ငြိမ်သက်စွာထားပြီး မေးလိုသော အကြောင်းအရာကို အာရုံပြုကာ ကတ်မွှေ၍ ဆွဲယူပါ။</p>
+          </div>
+          <div class="spread-switcher" role="group" aria-label="ကတ်ဆွဲပုံစံ">
+            <button type="button" class="spread-btn" data-spread="1" aria-pressed="true">၁ ကတ်ဆွဲ</button>
+            <button type="button" class="spread-btn" data-spread="3" aria-pressed="false">၃ ကတ်ဆွဲ</button>
+            <button type="button" class="spread-btn" data-spread="number" aria-pressed="false">ဂဏန်း (၁–၁၀၈)</button>
+          </div>
+        </div>
+
+        <div class="form-two-col">
+          <label class="field">
+            မေးလိုသော အကြောင်းအရာ (ရွေးချယ်ထည့်နိုင်သည်)
+            <input id="question-input" type="text" maxlength="140" placeholder="ဥပမာ — ဒီနေ့အတွက် အလုပ်ကိစ္စ၊ ငွေရေးကြေးရေး၊ ခရီးကိစ္စ...">
+          </label>
+          <div id="number-pick-wrap" class="field" hidden>
+            <label for="number-pick-input">၁ မှ ၁၀၈ အတွင်း ကြိုက်ရာဂဏန်း ရွေးပါ</label>
+            <div class="number-pick-row">
+              <input id="number-pick-input" type="number" min="1" max="108" inputmode="numeric" placeholder="၁ – ၁၀၈">
+              <button type="button" id="number-pick-btn" class="janma-submit compact-btn">ကတ်ဖွင့်မည်</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="wish-actions">
+          <button type="button" id="shuffle-btn" class="akha-edit">⟳ ကတ်မွှေမည်</button>
+          <button type="button" id="auto-draw-btn" class="janma-submit">✦ ကတ်ဆွဲမည်</button>
+          <button type="button" id="reset-draw-btn" class="akha-edit">ပြန်စမည်</button>
+        </div>
+      </div>
+
+      <!-- Interactive Fanned Face-Down Deck -->
+      <div id="fan-section" class="panel deck-stage">
+        <div class="deck-stage-head">
+          <p id="draw-instruction" class="eyebrow">အောက်ပါ ကတ်များထဲမှ နှစ်သက်ရာ ၁ ကတ်ကို နှိပ်၍ ဆွဲယူပါ</p>
+          <span id="draw-progress" class="pill good">၀ / ၁ ကတ်</span>
+        </div>
+        <div id="tarot-fan" class="tarot-fan" aria-label="မှောက်ထားသော နက္ခတ်ကတ်များ"></div>
+      </div>
+
+      <!-- Drawn Cards Result Tray -->
+      <div id="drawn-result-wrap" class="drawn-result-wrap" hidden>
+        <div class="drawn-result-head">
+          <div>
+            <p class="eyebrow">ဆွဲယူရရှိသော နက္ခတ်ကတ်</p>
+            <h2 id="drawn-result-title">ဟောပြောချက် ရလဒ်</h2>
+          </div>
+          <div class="drawn-actions">
+            <button type="button" id="flip-drawn-btn" class="akha-edit">ရှေ့/နောက် လှန်ကြည့်ရန်</button>
+            <button type="button" id="copy-reading-btn" class="akha-edit">ကူးယူမည်</button>
+            <button type="button" id="save-reading-btn" class="janma-submit compact-btn">မှတ်တမ်းသိမ်းမည်</button>
+          </div>
+        </div>
+        <p id="draw-feedback" class="hint" role="status"></p>
+        <div id="drawn-cards-grid" class="drawn-cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ALL 108 CARDS GALLERY -->
+    <section id="panel-deck" hidden>
+      <div class="panel controls deck-filters">
+        <div class="filter-grid">
+          <label class="field">
+            ကတ်နံပါတ် / နက္ခတ် / အဟော ရှာရန်
+            <input id="deck-search" type="search" placeholder="ဥပမာ — ၁-၁၊ အဿဝဏီ၊ ချမ်းသာ၊ ဒေါသ...">
+          </label>
+          <label class="field">
+            နက္ခတ်ဖြင့် စစ်ထုတ်ရန်
+            <select id="filter-nak">
+              <option value="all">အားလုံး (နက္ခတ် ၂၇ လုံး · ၁၀၈ ကတ်)</option>
+            </select>
+          </label>
+          <label class="field">
+            ပါဒ်ဖြင့် စစ်ထုတ်ရန်
+            <select id="filter-pada">
+              <option value="all">ပါဒ်အားလုံး (၁ မှ ၄)</option>
+              <option value="1">ပထမပါဒ် (-၁)</option>
+              <option value="2">ဒုတိယပါဒ် (-၂)</option>
+              <option value="3">တတိယပါဒ် (-၃)</option>
+              <option value="4">စတုတ္ထပါဒ် (-၄)</option>
+            </select>
+          </label>
+          <label class="field">
+            တိဗက်မူ ဘေးဘောင်အရောင်
+            <select id="filter-tibetan">
+              <option value="all">အရောင်အားလုံး</option>
+              <option value="အဖြူရောင်">အဖြူရောင်</option>
+              <option value="အစိမ်းရောင်">အစိမ်းရောင်</option>
+              <option value="အဝါရောင်">အဝါရောင်</option>
+              <option value="အပြာရောင်">အပြာရောင်</option>
+              <option value="ပန်းဆီရောင် (အနီဖျော့)">ပန်းဆီရောင် (အနီဖျော့)</option>
+            </select>
+          </label>
+        </div>
+        <div class="deck-toolbar">
+          <p id="deck-count" class="hint">စုစုပေါင်း ၁၀၈ ကတ်</p>
+          <div class="deck-toolbar-btns">
+            <button type="button" id="toggle-all-sides-btn" class="akha-edit" aria-pressed="false">နောက်ကျော (ရွှေဆနွင်းကွက်) ကြည့်ရန်</button>
+            <button type="button" id="clear-filters-btn" class="akha-edit">စစ်ထုတ်မှု ရှင်းလင်းမည်</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="deck-grid" class="deck-grid"></div>
+    </section>
+
+    <!-- TAB 3: SAVED READINGS -->
+    <section id="panel-saved" hidden>
+      <div class="panel controls">
+        <div class="drawn-result-head">
+          <div>
+            <h2>သိမ်းထားသော ကတ်ဆွဲမှတ်တမ်းများ</h2>
+            <p class="hint">ဆွဲယူခဲ့သော နက္ခတ်ကတ်များနှင့် မေးခွန်းများကို ဤနေရာတွင် ပြန်လည်ကြည့်ရှုနိုင်ပါသည်။</p>
+          </div>
+          <button type="button" id="clear-saved-btn" class="saved-delete-btn">မှတ်တမ်းအားလုံးဖျက်မည်</button>
+        </div>
+      </div>
+      <p id="saved-empty" class="hint empty-state">သိမ်းထားသော မှတ်တမ်း မရှိသေးပါ။ ကတ်ဆွဲပြီးနောက် “မှတ်တမ်းသိမ်းမည်” ကို နှိပ်၍ သိမ်းဆည်းနိုင်ပါသည်။</p>
+      <div id="saved-list" class="saved-card-grid"></div>
+    </section>
+
+    <!-- TAB 4: GUIDE & BOOK NOTES -->
+    <section id="panel-guide" hidden>
+      <div class="guide-stack">
+        <article class="entry">
+          <h2>ကတ် (၁၀၈) ချပ် ဖွဲ့စည်းပုံ လမ်းညွှန်</h2>
+          <div class="legend-grid">
+            <div class="legend-item">
+              <span class="legend-badge">၁-၁ … ၂၇-၄</span>
+              <div>
+                <strong>ကတ်ခေါင်းစဉ်</strong>
+                <p class="hint">နက္ခတ်အမှတ်စဉ် (၁ မှ ၂၇) နှင့် ပါဒ်အမှတ်စဉ် (၁ မှ ၄) တွဲဖက်၍ စုစုပေါင်း (၁၀၈) ကတ် ဖွဲ့စည်းထားသည်။</p>
+              </div>
+            </div>
+            <div class="legend-item">
+              <span class="legend-swatch swatch-benefic"></span>
+              <div>
+                <strong>အောက်ခံရောင် — နက္ခတ်ကောင်းကျိုးရစေသောအရောင်</strong>
+                <p class="hint">MinAstro ကျမ်းပါ ဆိုးကျိုးပြေစေသော/ကောင်းကျိုးရစေသော အရောင်များဖြင့် ကတ်ရှေ့မျက်နှာပြင် အောက်ခံကို ခြယ်သထားသည်။</p>
+              </div>
+            </div>
+            <div class="legend-item">
+              <span class="legend-swatch swatch-tibetan"></span>
+              <div>
+                <strong>ဘေးဘောင်ကွက် — တိဗက်မူ အရောင်</strong>
+                <p class="hint">နက္ခတ်တစ်လုံးချင်းစီ၏ အစီအရင်သုံးအရောင် (တိဗက်မူ) ဖြင့် ကတ်ဘေးဘောင်ကွက်ကို သတ်မှတ်ထားသည်။</p>
+              </div>
+            </div>
+            <div class="legend-item">
+              <span class="legend-swatch swatch-goldback"></span>
+              <div>
+                <strong>ကတ်နောက်ကျော — ရွှေရောင် ဆနွင်းအကွက်</strong>
+                <p class="hint">ကတ် (၁၀၈) ချပ်လုံး၏ နောက်ကျောဘက်တွင် ရွှေရောင် ဆနွင်းအကွက် (Diamond Lattice) ဒီဇိုင်းဖြင့် ဖော်ဆောင်ထားသည်။</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="entry">
+          <h2>နက္ခတ် ပါဒ်ဟောများ (ကျမ်းပါ နိဒါန်း)</h2>
+          <div id="guide-intro" class="guide-prose"></div>
+        </article>
+
+        <article class="entry">
+          <h2>ကဒ်ပြား (၁၀၈) ချပ် စနစ် (ကျမ်းပါ နိဂုံး)</h2>
+          <div id="guide-outro" class="guide-prose"></div>
+        </article>
+
+        <article class="entry">
+          <h2>နက္ခတ်အလိုက် အထူးမှတ်ချက်များ (အဿဝဏီ နှင့် ပြုဗ္ဗာဖလဂုဏီ)</h2>
+          <div id="guide-special-notes" class="guide-prose"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- CARD DETAIL MODAL -->
+  <dialog id="card-modal" class="card-modal" aria-labelledby="modal-card-title">
+    <div class="modal-header">
+      <div class="modal-title-group">
+        <span id="modal-card-code" class="badge">၁-၁</span>
+        <h2 id="modal-card-title">အဿဝဏီနက္ခတ် ပထမပါဒ်</h2>
+      </div>
+      <button type="button" id="modal-close-btn" class="mac-dialog-close" aria-label="ပိတ်ရန်">×</button>
+    </div>
+    <div id="modal-body" class="modal-body"></div>
+    <div class="modal-footer">
+      <button type="button" id="modal-prev-btn" class="akha-edit">← ရှေ့ကတ်</button>
+      <button type="button" id="modal-flip-btn" class="akha-edit">ရှေ့/နောက် လှန်ရန်</button>
+      <button type="button" id="modal-next-btn" class="akha-edit">နောက်ကတ် →</button>
+    </div>
+  </dialog>
+</body>
+</html>
