@@ -93,17 +93,18 @@ button.deck-card:disabled { opacity: .2; }
   91% { transform: translateX(-14px) rotate(-5deg); }
 }
 .deck-spread {
-  --deck-card-width: clamp(38px, 11vw, 62px);
+  --deck-card-width: clamp(32px, 10vw, 54px);
   display: grid;
   grid-template-columns: repeat(var(--overlap-count), minmax(0, 1fr)) var(--deck-card-width);
-  max-width: 640px;
+  max-width: 740px;
   margin: 14px auto 20px;
-  padding: 12px 4px 4px;
+  padding: 14px 8px 50px;
   isolation: isolate;
 }
 button.deck-card,
 button.deck-card:hover:not(:disabled) {
   position: relative;
+  translate: 0 calc(var(--fan-offset) * clamp(.65px, .22vw, 1px));
   min-width: 0;
   height: clamp(76px, 19vw, 106px);
   padding: 0;
@@ -119,6 +120,8 @@ button.deck-card:active:not(:disabled) { transform: none; }
   display: grid;
   place-items: center;
   width: var(--deck-card-width);
+  transform: rotate(var(--fan-tilt));
+  transform-origin: center top;
   pointer-events: none;
   border: 1px solid var(--gold-bright);
   border-radius: 5px;
@@ -127,7 +130,7 @@ button.deck-card:active:not(:disabled) { transform: none; }
 }
 button.deck-card:is(:focus-visible, :active):not(:disabled) { z-index: 1; }
 button.deck-card:is(:focus-visible, :active):not(:disabled) .deck-card-back {
-  transform: translateY(-8px);
+  translate: 0 -8px;
   color: var(--gold-bright);
   text-shadow: 0 1px 3px #101624, 0 0 4px #101624;
   outline: 2px solid var(--purple);
@@ -135,7 +138,7 @@ button.deck-card:is(:focus-visible, :active):not(:disabled) .deck-card-back {
 @media (hover: hover) {
   button.deck-card:hover:not(:disabled) { z-index: 1; }
   button.deck-card:hover:not(:disabled) .deck-card-back {
-    transform: translateY(-8px);
+    translate: 0 -8px;
     color: var(--gold-bright);
     text-shadow: 0 1px 3px #101624, 0 0 4px #101624;
   }

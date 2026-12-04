@@ -189,6 +189,10 @@ function renderDeck() {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'deck-card';
+    const position = index / (order.length - 1);
+    const curve = 28 * (1 - Math.sin(Math.PI * position)) + 18 * position ** 5;
+    button.style.setProperty('--fan-offset', curve.toFixed(2));
+    button.style.setProperty('--fan-tilt', `${(-10 + 23 * position).toFixed(2)}deg`);
     const label = toMyNum(index + 1);
     button.setAttribute('aria-label', `ကတ် ${label} ဆွဲရန်`);
 
