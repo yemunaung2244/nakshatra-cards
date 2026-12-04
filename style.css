@@ -163,20 +163,40 @@ button.deck-card:active:not(:disabled) {
    ========================================================= */
 #result-cards, #gallery-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  grid-template-columns: repeat(auto-fit, min(100%, 340px));
+  justify-content: center;
   justify-items: center;
   gap: 16px;
   margin: 14px 0;
 }
-#result-cards > section {
-  width: min(100%, 340px);
+#result-cards > section { width: 100%; }
+
+/* A single grid cell takes the height of its tallest card front. */
+.card-measurement {
+  position: relative;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
 }
+.card-measurement-stack {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  display: grid;
+  width: min(100%, 340px);
+  align-items: start;
+}
+.card-measurement-stack .tarot-front {
+  grid-area: 1 / 1;
+  position: static;
+}
+.card-measurement-stack .tarot-canvas { height: auto; }
 
 .tarot-card-scene {
   position: relative;
   perspective: 1200px;
   width: min(100%, 340px);
-  aspect-ratio: 17 / 26;
+  height: var(--card-height);
   cursor: pointer;
 }
 .tarot-card-inner {
@@ -217,12 +237,10 @@ button.deck-card:active:not(:disabled) {
   flex-direction: column;
   gap: 10px;
   height: 100%;
-  overflow-y: auto;
   overflow-wrap: anywhere;
   color: #182738;
 }
 .tarot-canvas > * { flex-shrink: 0; }
-.tarot-canvas:focus-visible { outline: 2px solid var(--purple); }
 .tarot-head {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
   padding-bottom: 8px;

@@ -86,45 +86,50 @@ function show(screenId) {
   window.scrollTo(0, 0);
 }
 
-function createFullTarotCard(cardIdx, { startFlipped = false } = {}) {
-  const card = CARDS[cardIdx];
+function tarotFrontMarkup(card) {
   const nak = getNak(card.nakIndex);
   const isWhite = nak.tibetanColor === 'အဖြူရောင်';
 
+  return `
+  <article class="tarot-face tarot-front${isWhite ? ' is-white-border' : ''}"
+    style="--tibetan-border:${nak.tibetanStyle.hex}; --tibetan-accent:${nak.tibetanStyle.accent}; --benefic-bg:${nak.bgStyle.bg};">
+    <div class="tarot-canvas">
+      <div class="tarot-head">
+        <span class="tarot-code">${esc(card.code)}</span>
+        <span class="tarot-serial">ကတ် #${esc(card.serialMy)}</span>
+      </div>
+
+      <div class="tarot-title-wrap">
+        <h3 class="tarot-nak">${esc(card.nakName)}</h3>
+        <span class="tarot-pada">${esc(card.padaName)}</span>
+      </div>
+
+      <div class="tarot-section is-pada">
+        <span class="tarot-section-label">✦ ${esc(card.padaName)} အဟော</span>
+        <p>${esc(card.padaText)}</p>
+      </div>
+
+      <div class="tarot-section">
+        <span class="tarot-section-label">နက္ခတ်အထွေထွေ အဟော</span>
+        <p>${esc(nak.general)}</p>
+      </div>
+
+      <div class="tarot-section is-yatra">
+        <span class="tarot-section-label">တန်တြယတြာ</span>
+        <p>${esc(nak.tantraYatra)}</p>
+      </div>
+
+    </div>
+  </article>
+  `;
+}
+
+function createFullTarotCard(cardIdx, { startFlipped = false } = {}) {
   const scene = document.createElement('div');
   scene.className = 'tarot-card-scene';
   scene.innerHTML = `
     <div class="tarot-card-inner">
-      <article class="tarot-face tarot-front${isWhite ? ' is-white-border' : ''}"
-        style="--tibetan-border:${nak.tibetanStyle.hex}; --tibetan-accent:${nak.tibetanStyle.accent}; --benefic-bg:${nak.bgStyle.bg};">
-        <div class="tarot-canvas" tabindex="0" role="region" aria-label="ကတ်အဟော">
-          <div class="tarot-head">
-            <span class="tarot-code">${esc(card.code)}</span>
-            <span class="tarot-serial">ကတ် #${esc(card.serialMy)}</span>
-          </div>
-
-          <div class="tarot-title-wrap">
-            <h3 class="tarot-nak">${esc(card.nakName)}</h3>
-            <span class="tarot-pada">${esc(card.padaName)}</span>
-          </div>
-
-          <div class="tarot-section is-pada">
-            <span class="tarot-section-label">✦ ${esc(card.padaName)} အဟော</span>
-            <p>${esc(card.padaText)}</p>
-          </div>
-
-          <div class="tarot-section">
-            <span class="tarot-section-label">နက္ခတ်အထွေထွေ အဟော</span>
-            <p>${esc(nak.general)}</p>
-          </div>
-
-          <div class="tarot-section is-yatra">
-            <span class="tarot-section-label">တန်တြယတြာ</span>
-            <p>${esc(nak.tantraYatra)}</p>
-          </div>
-
-        </div>
-      </article>
+      ${tarotFrontMarkup(CARDS[cardIdx])}
 
       <div class="tarot-face tarot-back gold-sanwin" aria-label="နက္ခတ်ကတ် နောက်ကျော (ရွှေရောင် ဆနွင်းအကွက်)">
         <div class="tarot-back-frame">
@@ -143,10 +148,29 @@ function createFullTarotCard(cardIdx, { startFlipped = false } = {}) {
   return scene;
 }
 
+function sizeCardsToTallestReading() {
+  const wrapper = document.createElement('div');
+  wrapper.className = 'card-measurement';
+  wrapper.inert = true;
+
+  const stack = document.createElement('div');
+  stack.className = 'card-measurement-stack';
+  stack.innerHTML = CARDS.map(tarotFrontMarkup).join('');
+  wrapper.append(stack);
+  const main = document.querySelector('main');
+  main.append(wrapper);
+
+  const updateHeight = () => {
+    const height = Math.ceil(stack.getBoundingClientRect().height);
+    main.style.setProperty('--card-height', `${height}px`);
+  };
+  updateHeight();
+  new ResizeObserver(updateHeight).observe(stack);
+}
+
 function setCardFace(scene, showBack) {
   const front = scene.querySelector('.tarot-front');
   const flip = scene.querySelector('.tarot-flip');
-  if (showBack && front.contains(document.activeElement)) flip.focus({ preventScroll: true });
   scene.classList.toggle('is-flipped', showBack);
   front.inert = showBack;
   scene.querySelector('.tarot-back').inert = !showBack;
@@ -357,4 +381,5 @@ byId('gallery-flip-all').onclick = () => {
   byId('gallery-cards').querySelectorAll('.tarot-card-scene').forEach(el => setCardFace(el, galleryAllBack));
 };
 
+sizeCardsToTallestReading();
 initGalleryFilters();
