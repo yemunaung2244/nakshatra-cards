@@ -20,9 +20,6 @@ const grid = byId('grid');
 const statusEl = byId('status');
 const shuffleBtn = byId('reset');
 const resultCardsEl = byId('result-cards');
-const cardDialog = byId('card-dialog');
-const dialogTitle = byId('dialog-title');
-const dialogBody = byId('dialog-body');
 
 function show(screenId) {
   for (const id of ['selection', 'result', 'gallery']) {
@@ -31,13 +28,13 @@ function show(screenId) {
   window.scrollTo(0, 0);
 }
 
-function createFullTarotCard(cardIdx, { startFlipped = false, allowExpand = true } = {}) {
+function createFullTarotCard(cardIdx, { startFlipped = false } = {}) {
   const card = CARDS[cardIdx];
   const nak = getNak(card.nakIndex);
   const isWhite = nak.tibetanColor === 'အဖြူရောင်';
 
   const scene = document.createElement('div');
-  scene.className = 'tarot-card-scene' + (startFlipped ? ' is-flipped' : '');
+  scene.className = 'tarot-card-scene';
   scene.innerHTML = `
     <div class="tarot-card-inner">
       <article class="tarot-face tarot-front${isWhite ? ' is-white-border' : ''}"
@@ -68,21 +65,6 @@ function createFullTarotCard(cardIdx, { startFlipped = false, allowExpand = true
             <p>${esc(nak.tantraYatra)}</p>
           </div>
 
-          <div class="tarot-meta-chips">
-            <span class="meta-chip">
-              <span class="meta-dot" style="background:${nak.bgStyle.swatch};"></span>
-              အောက်ခံ − ${esc(nak.beneficColor)}
-            </span>
-            <span class="meta-chip">
-              <span class="meta-dot" style="background:${nak.tibetanStyle.ring};"></span>
-              တိဗက်မူ − ${esc(nak.tibetanColor)}
-            </span>
-          </div>
-
-          <div class="tarot-card-foot">
-            <button type="button" data-card-action="flip">နောက်ကျောကြည့်</button>
-            ${allowExpand ? '<button type="button" data-card-action="expand">အကြီးချဲ့ကြည့်</button>' : ''}
-          </div>
         </div>
       </article>
 
@@ -92,24 +74,15 @@ function createFullTarotCard(cardIdx, { startFlipped = false, allowExpand = true
             <strong aria-hidden="true">✦</strong>
             <span>နက္ခတ်ကတ် (၁၀၈)</span>
           </div>
-          <button type="button" class="tarot-back-flip" data-card-action="flip">ရှေ့မျက်နှာ လှန်ကြည့်</button>
         </div>
       </div>
     </div>
+    <button type="button" class="tarot-flip" aria-label="နက္ခတ်ကတ် လှန်ရန်"></button>
   `;
 
+  const flip = scene.querySelector('.tarot-flip');
   setCardFace(scene, startFlipped);
-  scene.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-card-action]');
-    if (!btn) return;
-    if (btn.dataset.cardAction === 'flip') {
-      const showBack = !scene.classList.contains('is-flipped');
-      setCardFace(scene, showBack);
-      scene.querySelector(showBack ? '.tarot-back-flip' : '.tarot-front [data-card-action="flip"]').focus();
-    } else if (btn.dataset.cardAction === 'expand') {
-      openCardDialog(cardIdx);
-    }
-  });
+  flip.onclick = () => setCardFace(scene, !scene.classList.contains('is-flipped'));
   return scene;
 }
 
@@ -117,13 +90,7 @@ function setCardFace(scene, showBack) {
   scene.classList.toggle('is-flipped', showBack);
   scene.querySelector('.tarot-front').inert = showBack;
   scene.querySelector('.tarot-back').inert = !showBack;
-}
-
-function openCardDialog(cardIdx) {
-  const card = CARDS[cardIdx];
-  dialogTitle.textContent = `${card.code} · ${card.nakName} ${card.padaName}`;
-  dialogBody.replaceChildren(createFullTarotCard(cardIdx, { startFlipped: false, allowExpand: false }));
-  if (!cardDialog.open) cardDialog.showModal();
+  scene.querySelector('.tarot-flip').setAttribute('aria-pressed', String(showBack));
 }
 
 function renderDeck() {
@@ -192,7 +159,7 @@ function openResult(cardIdx) {
   const card = createFullTarotCard(cardIdx, { startFlipped: true });
   resultCardsEl.replaceChildren(card);
   show('result');
-  card.querySelector('.tarot-back-flip').focus();
+  card.querySelector('.tarot-flip').focus();
 }
 
 // Gallery of all 108 cards
@@ -245,15 +212,6 @@ byId('gallery-flip-all').onclick = () => {
   galleryAllBack = !galleryAllBack;
   byId('gallery-flip-all').textContent = galleryAllBack ? 'ရှေ့မျက်နှာ (အဟောများ)' : 'နောက်ကျော (ရွှေဆနွင်းကွက်)';
   byId('gallery-cards').querySelectorAll('.tarot-card-scene').forEach(el => setCardFace(el, galleryAllBack));
-};
-
-byId('dialog-close').onclick = () => cardDialog.close();
-cardDialog.addEventListener('click', (e) => {
-  if (e.target === cardDialog) cardDialog.close();
-});
-byId('dialog-flip').onclick = () => {
-  const sc = dialogBody.querySelector('.tarot-card-scene');
-  if (sc) setCardFace(sc, !sc.classList.contains('is-flipped'));
 };
 
 initGalleryFilters();

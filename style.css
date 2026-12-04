@@ -132,6 +132,7 @@ h1 { margin: 0 0 14px; color: var(--purple-deep); font-size: 1.5rem; }
 }
 
 .tarot-card-scene {
+  position: relative;
   perspective: 1200px;
   width: 100%;
 }
@@ -219,30 +220,6 @@ h1 { margin: 0 0 14px; color: var(--purple-deep); font-size: 1.5rem; }
 .tarot-section.is-yatra .tarot-section-label { color: #8c5a08; }
 .tarot-section p { margin: 0; white-space: pre-line; }
 
-.tarot-meta-chips {
-  display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px;
-}
-.meta-chip {
-  display: inline-flex; align-items: center; gap: 5px;
-  padding: 2px 8px; border-radius: 999px;
-  background: rgba(255, 255, 255, 0.9); border: 1px solid rgba(20, 34, 54, 0.16);
-  font-size: .72rem; font-weight: 750; color: #243045;
-}
-.meta-dot {
-  width: 10px; height: 10px; border-radius: 50%; flex: none;
-  border: 1px solid rgba(0, 0, 0, 0.28);
-}
-
-.tarot-card-foot {
-  display: flex; gap: 6px; padding-top: 6px;
-  border-top: 1px solid rgba(20, 34, 54, 0.14);
-}
-.tarot-card-foot button {
-  flex: 1; min-height: 34px; padding: 4px 8px; border-radius: 8px;
-  font-size: .78rem; background: rgba(255, 255, 255, 0.92);
-}
-
-/* Back: Golden Sanwin Lattice (ရွှေရောင် ဆနွင်းအကွက်) */
 .tarot-back {
   position: absolute; inset: 0;
   transform: rotateY(180deg);
@@ -267,14 +244,23 @@ h1 { margin: 0 0 14px; color: var(--purple-deep); font-size: 1.5rem; }
 }
 .tarot-back-badge strong { font-size: 1.5rem; line-height: 1.2; }
 .tarot-back-badge span { font-size: .82rem; color: #f6e7b8; font-weight: 700; }
-.tarot-back-flip {
-  position: absolute; bottom: 14px; min-height: 34px; padding: 4px 14px;
-  border-radius: 999px; border: 1px solid var(--gold-bright);
-  background: rgba(16, 22, 36, 0.9); color: var(--gold-bright); font-size: .78rem;
+button.tarot-flip {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  transform: none;
 }
-.tarot-back-flip:hover { background: var(--gold); color: #111726; }
+button.tarot-flip:hover:not(:disabled) { background: transparent; }
+button.tarot-flip:active:not(:disabled) { transform: none; }
+button.tarot-flip:focus-visible {
+  outline: 3px solid var(--purple);
+  outline-offset: 3px;
+}
 
-/* Gallery Filters */
 .gallery-filters {
   display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0 6px;
 }
@@ -282,23 +268,6 @@ h1 { margin: 0 0 14px; color: var(--purple-deep); font-size: 1.5rem; }
   width: 100%; min-height: 44px; padding: 8px 12px; font: inherit;
   border: 1px solid var(--border); border-radius: 12px; background: #fff; color: #242039;
 }
-
-/* Modal */
-.card-dialog {
-  width: min(94vw, 480px); max-height: 92dvh; padding: 0;
-  border: 1px solid var(--border); border-radius: 20px; background: #f7f4ff;
-  box-shadow: 0 20px 50px rgba(36, 32, 57, 0.35);
-}
-.card-dialog::backdrop { background: rgba(24, 18, 46, 0.6); backdrop-filter: blur(4px); }
-.dialog-head {
-  position: sticky; top: 0; z-index: 2;
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  padding: 12px 14px; background: #efe9ff; border-bottom: 1px solid var(--border);
-  color: var(--purple-deep);
-}
-.dialog-head-btns { display: flex; gap: 6px; }
-.dialog-head-btns button { min-height: 36px; padding: 4px 12px; font-size: .84rem; }
-.dialog-body { padding: 14px; overflow-y: auto; max-height: calc(92dvh - 64px); }
 
 @media (max-width: 560px) {
   .gallery-filters { grid-template-columns: 1fr; }
