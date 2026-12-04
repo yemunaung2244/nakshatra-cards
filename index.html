@@ -5,33 +5,56 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f7f4ff">
   <title>နက္ခတ်ကတ် (၁၀၈) ချပ်</title>
-  <link rel="stylesheet" href="style.css?v=5">
-  <script type="module" src="app.js?v=5"></script>
+  <link rel="stylesheet" href="style.css?v=6">
+  <script type="module" src="app.js?v=6"></script>
 </head>
 <body>
   <main>
-    <section id="selection">
+    <section id="menu">
       <h1>နက္ခတ်ကတ် (၁၀၈) ချပ်</h1>
-      <div class="actions">
-        <button id="reset" type="button">ကတ်မွှေမည်</button>
-        <button id="open-all-cards" type="button">ကတ် (၁၀၈) ချပ်လုံး ကြည့်ရန်</button>
+      <h2>ကတ်ဆွဲဟောစနစ်များ</h2>
+      <div class="mode-list">
+        <button type="button" data-mode="one">တစ်ကတ်ဟော</button>
+        <button type="button" data-mode="three">သုံးကတ်အဟော</button>
+        <button type="button" data-mode="twelve">၁၂ ကတ်အဟော</button>
+        <button type="button" data-mode="question">သိလိုရာမေး</button>
+        <button type="button" data-mode="yatra">တားရော့ယတြာ</button>
       </div>
+      <h2>ကာလအလိုက် အဟော</h2>
+      <div class="mode-list">
+        <button type="button" data-mode="daily">နေ့စဉ်အဟော</button>
+        <button type="button" data-mode="weekly">အပတ်စဉ်အဟော</button>
+        <button type="button" data-mode="monthly">လစဉ်အဟော</button>
+        <button type="button" data-mode="yearly">နှစ်စဉ်အဟော</button>
+      </div>
+      <button id="open-all-cards" type="button">ကတ် (၁၀၈) ချပ်လုံး ကြည့်ရန်</button>
+    </section>
+
+    <section id="selection" hidden>
+      <h1 id="draw-title" tabindex="-1"></h1>
+      <div class="actions">
+        <button id="draw-home" type="button">ဟောစနစ်များ</button>
+        <button id="reset" type="button">ကတ်ပြန်မွှေမည်</button>
+      </div>
+      <p id="draw-period" class="reading-period" hidden></p>
       <p id="status" role="status"></p>
       <section id="grid" aria-label="မှောက်ထားသော နက္ခတ်ကတ်များ"></section>
     </section>
 
     <section id="result" hidden>
       <div class="actions">
+        <button id="result-home" type="button">ဟောစနစ်များ</button>
         <button id="selection-back" type="button">ကတ်အသစ်ဆွဲရန်</button>
       </div>
-      <h2>ဆွဲထားသော နက္ခတ်ကတ်</h2>
+      <h1 id="result-title" tabindex="-1"></h1>
+      <p id="result-period" class="reading-period" hidden></p>
       <section id="result-cards" aria-label="ရွေးချယ်ထားသော နက္ခတ်ကတ်များ"></section>
     </section>
 
     <!-- ALL 108 CARDS GALLERY -->
     <section id="gallery" hidden>
       <div class="actions">
-        <button id="gallery-home" type="button">ကတ်ဆွဲရန်</button>
+        <button id="gallery-home" type="button">ဟောစနစ်များ</button>
         <button id="gallery-flip-all" type="button">နောက်ကျော (ရွှေဆနွင်းကွက်)</button>
       </div>
       <h2>နက္ခတ်ကတ် (၁၀၈) ချပ်လုံး</h2>

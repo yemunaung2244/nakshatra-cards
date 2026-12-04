@@ -4,6 +4,60 @@ const byId = id => document.getElementById(id);
 
 const toMyNum = val => String(val).replace(/[0-9]/g, d => '၀၁၂၃၄၅၆၇၈၉'[Number(d)]);
 
+const CALENDAR_MODES = Object.freeze({ daily: 1, weekly: 3, monthly: 4, yearly: 12 });
+const DRAW_LIMITS = { one: 1, three: 3, twelve: 12, question: 1, yatra: 1, ...CALENDAR_MODES };
+const THREE_POSITIONS = ['အတိတ်', 'လက်ရှိ', 'အနာဂတ်'];
+const MYANMAR_PARTS = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Asia/Yangon', year: 'numeric', month: 'numeric', day: 'numeric',
+});
+const MONTH_NAMES = [
+  'ဇန်နဝါရီ', 'ဖေဖော်ဝါရီ', 'မတ်', 'ဧပြီ', 'မေ', 'ဇွန်',
+  'ဇူလိုင်', 'ဩဂုတ်', 'စက်တင်ဘာ', 'အောက်တိုဘာ', 'နိုဝင်ဘာ', 'ဒီဇင်ဘာ',
+];
+const dateKey = d => d.toISOString().slice(0, 10);
+
+function getCalendarPeriod(mode, now = new Date()) {
+  if (!Object.hasOwn(CALENDAR_MODES, mode)) return null;
+  const parts = Object.fromEntries(MYANMAR_PARTS.formatToParts(now).map(({ type, value }) => [type, Number(value)]));
+  const { year, month, day } = parts;
+  const mIdx = month - 1;
+  const makeDate = (mOff, d) => new Date(Date.UTC(year, mIdx + mOff, d));
+  const today = makeDate(0, day);
+
+  let segments;
+  if (mode === 'daily') {
+    segments = [{ title: 'ဒီနေ့', start: today, end: today }];
+  } else if (mode === 'weekly') {
+    const monday = day - (today.getUTCDay() + 6) % 7;
+    segments = [
+      { title: 'အပတ်အစ', start: makeDate(0, monday), end: makeDate(0, monday + 1) },
+      { title: 'အပတ်လယ်', start: makeDate(0, monday + 2), end: makeDate(0, monday + 4) },
+      { title: 'အပတ်ကုန်', start: makeDate(0, monday + 5), end: makeDate(0, monday + 6) },
+    ];
+  } else if (mode === 'monthly') {
+    const labels = ['လအစ', 'လလယ် ပထမပိုင်း', 'လလယ် ဒုတိယပိုင်း', 'လကုန်ပိုင်း'];
+    segments = labels.map((title, idx) => ({
+      title,
+      start: makeDate(0, 1 + idx * 7),
+      end: idx === labels.length - 1 ? makeDate(1, 0) : makeDate(0, (idx + 1) * 7),
+    }));
+  } else {
+    segments = Array.from({ length: 12 }, (_, idx) => ({
+      title: MONTH_NAMES[idx],
+      start: new Date(Date.UTC(year, idx, 1)),
+      end: new Date(Date.UTC(year, idx + 1, 0)),
+    }));
+  }
+  return { segments, start: segments[0].start, end: segments[segments.length - 1].end };
+}
+
+function dateLabel(d) {
+  return `${toMyNum(d.getUTCFullYear())} ${MONTH_NAMES[d.getUTCMonth()]} ${toMyNum(d.getUTCDate())}`;
+}
+function dateRangeLabel({ start, end }) {
+  return dateKey(start) === dateKey(end) ? dateLabel(start) : `${dateLabel(start)} မှ ${dateLabel(end)} အထိ`;
+}
+
 function esc(str = '') {
   return String(str).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 }
@@ -13,6 +67,10 @@ function getNak(nakIndex) {
 }
 
 let shuffleTimer;
+let mode = 'one';
+let period = null;
+let drawn = [];
+let activeModeButton;
 let galleryAllBack = false;
 
 // DOM refs
@@ -22,7 +80,7 @@ const shuffleBtn = byId('reset');
 const resultCardsEl = byId('result-cards');
 
 function show(screenId) {
-  for (const id of ['selection', 'result', 'gallery']) {
+  for (const id of ['menu', 'selection', 'result', 'gallery']) {
     byId(id).hidden = id !== screenId;
   }
   window.scrollTo(0, 0);
@@ -115,7 +173,22 @@ function renderDeck() {
       button.className = 'deck-card gold-sanwin';
       button.style.setProperty('--angle', `${index * 360 / cards.length}deg`);
       button.setAttribute('aria-label', `ကတ် ${toMyNum(offset + index + 1)} ဆွဲရန်`);
-      button.onclick = () => openResult(cardIdx);
+      button.onclick = () => {
+        if (button.disabled || drawn.length >= DRAW_LIMITS[mode]) return;
+        const hadFocus = document.activeElement === button;
+        button.disabled = true;
+        drawn.push(cardIdx);
+        if (drawn.length === DRAW_LIMITS[mode]) {
+          openResult();
+        } else {
+          updateDrawStatus();
+          if (hadFocus) {
+            const next = button.nextElementSibling;
+            const focusTarget = next && !next.disabled ? next : grid.querySelector('button:not(:disabled)');
+            focusTarget?.focus({ preventScroll: true });
+          }
+        }
+      };
       ring.append(button);
     }
     deck.append(ring);
@@ -128,11 +201,17 @@ function renderDeck() {
   deck.append(center);
   grid.classList.add('deck-wheel');
   grid.replaceChildren(deck);
-  statusEl.textContent = 'မှောက်ထားတဲ့ ကတ်တွေထဲက စိတ်ကြိုက် တစ်ကတ် ဆွဲပါ။';
+  updateDrawStatus();
+}
+
+function updateDrawStatus() {
+  const total = DRAW_LIMITS[mode];
+  statusEl.textContent = `ကတ် ${toMyNum(drawn.length)} / ${toMyNum(total)} ရွေးပြီး · ${toMyNum(total - drawn.length)} ကတ် ထပ်ရွေးပါ။`;
 }
 
 function shuffle() {
   clearTimeout(shuffleTimer);
+  drawn = [];
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
     renderDeck();
     shuffleBtn.disabled = false;
@@ -163,11 +242,54 @@ function shuffle() {
   }, 1050);
 }
 
-function openResult(cardIdx) {
-  const card = createFullTarotCard(cardIdx, { startFlipped: true });
-  resultCardsEl.replaceChildren(card);
+function positionLabel(index) {
+  if (period) {
+    const segment = period.segments[index];
+    return mode === 'daily' || mode === 'yearly'
+      ? segment.title
+      : `${segment.title} · ${dateRangeLabel(segment)}`;
+  }
+  if (mode === 'three') return THREE_POSITIONS[index];
+  if (mode === 'twelve') return `လ ${toMyNum(index + 1)}`;
+  return '';
+}
+
+function startReading() {
+  period = getCalendarPeriod(mode);
+  const title = activeModeButton.textContent;
+  byId('draw-title').textContent = title;
+  byId('result-title').textContent = title;
+  for (const id of ['draw-period', 'result-period']) {
+    const label = byId(id);
+    label.textContent = period ? dateRangeLabel(period) : '';
+    label.hidden = !period;
+  }
+  show('selection');
+  byId('draw-title').focus();
+  shuffle();
+}
+
+function openResult() {
+  const cards = document.createDocumentFragment();
+  for (const [index, cardIdx] of drawn.entries()) {
+    const slot = document.createElement('section');
+    const label = positionLabel(index);
+    if (label) {
+      const heading = document.createElement('h2');
+      heading.className = 'spread-position';
+      heading.textContent = label;
+      slot.append(heading);
+    }
+    const card = createFullTarotCard(cardIdx, { startFlipped: true });
+    if (mode === 'yatra') card.classList.add('yatra-reading');
+    if (label) card.querySelector('.tarot-flip').setAttribute('aria-label', `${label} ကတ် လှန်ရန်`);
+    slot.append(card);
+    cards.append(slot);
+  }
+  resultCardsEl.classList.toggle('single-result', drawn.length === 1);
+  resultCardsEl.replaceChildren(cards);
   show('result');
-  card.querySelector('.tarot-flip').focus();
+  byId('result-title').focus({ preventScroll: true });
 }
 
 // Gallery of all 108 cards
@@ -207,11 +329,24 @@ byId('open-all-cards').onclick = () => {
   show('gallery');
   if (!byId('gallery-cards').childElementCount) renderGallery();
 };
-byId('gallery-home').onclick = () => show('selection');
-byId('selection-back').onclick = () => {
-  show('selection');
-  shuffle();
+for (const button of document.querySelectorAll('[data-mode]')) {
+  button.onclick = () => {
+    activeModeButton = button;
+    mode = button.dataset.mode;
+    startReading();
+  };
+}
+
+byId('gallery-home').onclick = () => {
+  show('menu');
+  byId('open-all-cards').focus();
 };
+byId('result-home').onclick = byId('draw-home').onclick = () => {
+  clearTimeout(shuffleTimer);
+  show('menu');
+  activeModeButton.focus();
+};
+byId('selection-back').onclick = startReading;
 shuffleBtn.onclick = shuffle;
 
 byId('gallery-search').addEventListener('input', renderGallery);
@@ -223,4 +358,3 @@ byId('gallery-flip-all').onclick = () => {
 };
 
 initGalleryFilters();
-shuffle();
