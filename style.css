@@ -48,8 +48,6 @@ h1 { margin: 0 0 14px; color: var(--purple-deep); font-size: 1.5rem; }
 .reading-period { color: var(--purple-deep); font-size: .9rem; }
 .spread-position { margin: 0 0 8px; }
 button.deck-card:disabled { opacity: .2; pointer-events: none; }
-.yatra-reading .tarot-head, .yatra-reading .tarot-title-wrap { order: -2; }
-.yatra-reading .tarot-section.is-yatra { order: -1; }
 
 /* =========================================================
    GOLDEN SANWIN DIAMOND LATTICE (ရွှေရောင် ဆနွင်းအကွက်)

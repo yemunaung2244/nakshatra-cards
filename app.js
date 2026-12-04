@@ -5,7 +5,7 @@ const byId = id => document.getElementById(id);
 const toMyNum = val => String(val).replace(/[0-9]/g, d => '၀၁၂၃၄၅၆၇၈၉'[Number(d)]);
 
 const CALENDAR_MODES = Object.freeze({ daily: 1, weekly: 3, monthly: 4, yearly: 12 });
-const DRAW_LIMITS = { one: 1, three: 3, twelve: 12, question: 1, yatra: 1, ...CALENDAR_MODES };
+const DRAW_LIMITS = { one: 1, three: 3, twelve: 12, ...CALENDAR_MODES };
 const THREE_POSITIONS = ['အတိတ်', 'လက်ရှိ', 'အနာဂတ်'];
 const MYANMAR_PARTS = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'Asia/Yangon', year: 'numeric', month: 'numeric', day: 'numeric',
@@ -281,7 +281,6 @@ function openResult() {
       slot.append(heading);
     }
     const card = createFullTarotCard(cardIdx, { startFlipped: true });
-    if (mode === 'yatra') card.classList.add('yatra-reading');
     if (label) card.querySelector('.tarot-flip').setAttribute('aria-label', `${label} ကတ် လှန်ရန်`);
     slot.append(card);
     cards.append(slot);
