@@ -77,7 +77,6 @@ let galleryAllBack = false;
 const grid = byId('grid');
 const statusEl = byId('status');
 const shuffleBtn = byId('reset');
-const deckOverviewBtn = byId('deck-overview');
 const resultCardsEl = byId('result-cards');
 
 function show(screenId) {
@@ -185,80 +184,53 @@ function renderDeck() {
     [order[i], order[j]] = [order[j], order[i]];
   }
 
-  const packetSize = 12;
-  const packets = [];
-  const packetButtons = [];
+  const deck = document.createDocumentFragment();
+  for (const [index, cardIdx] of order.entries()) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'deck-card';
+    const label = toMyNum(index + 1);
+    button.setAttribute('aria-label', `ကတ် ${label} ဆွဲရန်`);
 
-  function showPackets(focusIndex) {
-    grid.className = 'deck-spread';
-    grid.replaceChildren(...packetButtons);
-    deckOverviewBtn.hidden = true;
-    updateDrawStatus('ကတ်အစုတစ်ခုကို နှိပ်ပါ။');
-    if (focusIndex !== undefined) {
-      const button = packetButtons[focusIndex];
-      (button.disabled ? grid.querySelector('button:not(:disabled)') : button)?.focus();
-    }
+    const back = document.createElement('span');
+    back.className = 'deck-card-back gold-sanwin';
+    back.setAttribute('aria-hidden', 'true');
+    back.textContent = label;
+    button.append(back);
+
+    button.onclick = () => {
+      if (button.disabled || drawn.length >= DRAW_LIMITS[mode]) return;
+      const hadFocus = document.activeElement === button;
+      button.disabled = true;
+      drawn.push(cardIdx);
+      if (drawn.length === DRAW_LIMITS[mode]) {
+        openResult();
+        return;
+      }
+      updateDrawStatus();
+      if (hadFocus) {
+        const next = button.nextElementSibling;
+        const target = next && !next.disabled ? next : grid.querySelector('button:not(:disabled)');
+        target?.focus({ preventScroll: true });
+      }
+    };
+    deck.append(button);
   }
 
-  function showPacket(index) {
-    const cards = packets[index];
-    grid.className = 'deck-spread';
-    grid.replaceChildren(...cards);
-    deckOverviewBtn.hidden = false;
-    deckOverviewBtn.onclick = () => showPackets(index);
-    updateDrawStatus('ဒီအစုထဲက ကတ်ကို ရွေးပါ။');
-    cards.find(button => !button.disabled)?.focus();
-  }
-
-  for (let offset = 0; offset < order.length; offset += packetSize) {
-    const index = packets.length;
-    const packet = document.createElement('button');
-    packet.type = 'button';
-    packet.className = 'deck-card deck-packet gold-sanwin';
-    packet.textContent = toMyNum(index + 1);
-    packet.setAttribute('aria-label', `ကတ်အစု ${toMyNum(index + 1)} ဖွင့်ရန်`);
-    packet.onclick = () => showPacket(index);
-
-    const cards = order.slice(offset, offset + packetSize).map((cardIdx, position) => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'deck-card gold-sanwin';
-      button.setAttribute('aria-label', `ကတ် ${toMyNum(offset + position + 1)} ဆွဲရန်`);
-      button.onclick = () => {
-        if (button.disabled || drawn.length >= DRAW_LIMITS[mode]) return;
-        const hadFocus = document.activeElement === button;
-        button.disabled = true;
-        drawn.push(cardIdx);
-        const next = cards.find(candidate => !candidate.disabled);
-        packet.disabled = !next;
-        if (drawn.length === DRAW_LIMITS[mode]) {
-          openResult();
-        } else if (!next) {
-          showPackets(index);
-        } else {
-          updateDrawStatus('ဒီအစုထဲက ကတ်ကို ရွေးပါ။');
-          if (hadFocus) next.focus();
-        }
-      };
-      return button;
-    });
-    packets.push(cards);
-    packetButtons.push(packet);
-  }
-
-  showPackets();
+  grid.classList.add('deck-spread');
+  grid.style.setProperty('--overlap-count', String(order.length - 1));
+  grid.replaceChildren(deck);
+  updateDrawStatus();
 }
 
-function updateDrawStatus(instruction) {
+function updateDrawStatus() {
   const total = DRAW_LIMITS[mode];
-  statusEl.textContent = `ကတ် ${toMyNum(drawn.length)} / ${toMyNum(total)} ရွေးပြီး · ${instruction}`;
+  statusEl.textContent = `ကတ် ${toMyNum(drawn.length)} / ${toMyNum(total)} ရွေးပြီး · ကတ်တန်းထဲက စိတ်ကြိုက် ရွေးပါ။`;
 }
 
 function shuffle() {
   clearTimeout(shuffleTimer);
   drawn = [];
-  deckOverviewBtn.hidden = true;
-  deckOverviewBtn.onclick = null;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
     renderDeck();
     shuffleBtn.disabled = false;

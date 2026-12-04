@@ -93,35 +93,52 @@ button.deck-card:disabled { opacity: .2; }
   91% { transform: translateX(-14px) rotate(-5deg); }
 }
 .deck-spread {
+  --deck-card-width: clamp(38px, 11vw, 62px);
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
+  grid-template-columns: repeat(var(--overlap-count), minmax(0, 1fr)) var(--deck-card-width);
   max-width: 640px;
   margin: 14px auto 20px;
-  padding: 4px;
+  padding: 12px 4px 4px;
+  isolation: isolate;
 }
-button.deck-card {
-  width: calc(100% + 10px);
+button.deck-card,
+button.deck-card:hover:not(:disabled) {
+  position: relative;
   min-width: 0;
-  height: clamp(72px, 19vw, 106px);
+  height: clamp(76px, 19vw, 106px);
   padding: 0;
+  border: 0;
+  background: transparent;
+  outline: none;
+  transform: none;
+}
+button.deck-card:active:not(:disabled) { transform: none; }
+.deck-card-back {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: grid;
+  place-items: center;
+  width: var(--deck-card-width);
+  pointer-events: none;
   border: 1px solid var(--gold-bright);
   border-radius: 5px;
+  color: transparent;
   box-shadow: 0 2px 5px #141a3455;
 }
-button.deck-card:last-child { width: 100%; }
-button.deck-packet {
-  width: calc(100% + 5px);
+button.deck-card:is(:focus-visible, :active):not(:disabled) { z-index: 1; }
+button.deck-card:is(:focus-visible, :active):not(:disabled) .deck-card-back {
+  transform: translateY(-8px);
   color: var(--gold-bright);
-  box-shadow: inset 0 -5px #181f32, inset 0 -6px var(--gold), 0 2px 5px #141a3455;
-  text-shadow: 0 1px 4px #111726, 0 0 4px #111726;
-}
-#deck-overview { display: block; margin: 0 auto; }
-button.deck-card:hover:not(:disabled),
-button.deck-card:focus-visible {
-  border-color: var(--gold-bright);
+  text-shadow: 0 1px 3px #101624, 0 0 4px #101624;
   outline: 2px solid var(--purple);
-  outline-offset: 1px;
+}
+@media (hover: hover) {
+  button.deck-card:hover:not(:disabled) { z-index: 1; }
+  button.deck-card:hover:not(:disabled) .deck-card-back {
+    transform: translateY(-8px);
+    color: var(--gold-bright);
+    text-shadow: 0 1px 3px #101624, 0 0 4px #101624;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .shuffle-pile { animation: none; }
