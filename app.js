@@ -184,48 +184,32 @@ function renderDeck() {
     [order[i], order[j]] = [order[j], order[i]];
   }
 
-  const outerCount = 64;
   const deck = document.createDocumentFragment();
-  const rings = [
-    { name: 'outer', cards: order.slice(0, outerCount), offset: 0 },
-    { name: 'inner', cards: order.slice(outerCount), offset: outerCount },
-  ];
-  for (const { name, cards, offset } of rings) {
-    const ring = document.createElement('div');
-    ring.className = `deck-ring ${name}`;
-    for (const [index, cardIdx] of cards.entries()) {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'deck-card gold-sanwin';
-      button.style.setProperty('--angle', `${index * 360 / cards.length}deg`);
-      button.setAttribute('aria-label', `ကတ် ${toMyNum(offset + index + 1)} ဆွဲရန်`);
-      button.onclick = () => {
-        if (button.disabled || drawn.length >= DRAW_LIMITS[mode]) return;
-        const hadFocus = document.activeElement === button;
-        button.disabled = true;
-        drawn.push(cardIdx);
-        if (drawn.length === DRAW_LIMITS[mode]) {
-          openResult();
-        } else {
-          updateDrawStatus();
-          if (hadFocus) {
-            const next = button.nextElementSibling;
-            const focusTarget = next && !next.disabled ? next : grid.querySelector('button:not(:disabled)');
-            focusTarget?.focus({ preventScroll: true });
-          }
+  for (const [index, cardIdx] of order.entries()) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'deck-card gold-sanwin';
+    button.setAttribute('aria-label', `ကတ် ${toMyNum(index + 1)} ဆွဲရန်`);
+    button.onclick = () => {
+      if (button.disabled || drawn.length >= DRAW_LIMITS[mode]) return;
+      const hadFocus = document.activeElement === button;
+      button.disabled = true;
+      drawn.push(cardIdx);
+      if (drawn.length === DRAW_LIMITS[mode]) {
+        openResult();
+      } else {
+        updateDrawStatus();
+        if (hadFocus) {
+          const next = button.nextElementSibling;
+          const focusTarget = next && !next.disabled ? next : grid.querySelector('button:not(:disabled)');
+          focusTarget?.focus({ preventScroll: true });
         }
-      };
-      ring.append(button);
-    }
-    deck.append(ring);
+      }
+    };
+    deck.append(button);
   }
 
-  const center = document.createElement('span');
-  center.className = 'deck-center';
-  center.setAttribute('aria-hidden', 'true');
-  center.textContent = toMyNum(CARDS.length);
-  deck.append(center);
-  grid.classList.add('deck-wheel');
+  grid.classList.add('deck-spread');
   grid.replaceChildren(deck);
   updateDrawStatus();
 }
@@ -243,7 +227,7 @@ function shuffle() {
     shuffleBtn.disabled = false;
     return;
   }
-  grid.classList.remove('deck-wheel');
+  grid.classList.remove('deck-spread');
   grid.replaceChildren();
   shuffleBtn.disabled = true;
   statusEl.textContent = 'ကတ် (၁၀၈) ချပ် မွှေနေပါသည်…';
@@ -251,15 +235,16 @@ function shuffle() {
   const stage = document.createElement('div');
   stage.className = 'shuffle-stage';
   stage.setAttribute('aria-hidden', 'true');
-  for (let i = 0; i < 16; i++) {
+  const pile = document.createElement('div');
+  pile.className = 'shuffle-pile';
+  for (let i = 0; i < 12; i++) {
     const c = document.createElement('span');
     c.className = 'shuffle-card gold-sanwin';
     c.textContent = '✦';
-    c.style.setProperty('--side', i % 2 === 0 ? '-1' : '1');
     c.style.setProperty('--depth', String(i));
-    c.style.setProperty('--delay', `${i * 20}ms`);
-    stage.append(c);
+    pile.append(c);
   }
+  stage.append(pile);
   grid.append(stage);
 
   shuffleTimer = setTimeout(() => {

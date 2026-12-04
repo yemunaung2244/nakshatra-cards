@@ -60,101 +60,61 @@ button.deck-card:disabled { opacity: .2; pointer-events: none; }
   background-size: 28px 28px, 100% 100%;
 }
 
-/* Riffle shuffle */
+/* The stack swings before the cards spread into rows. */
 .shuffle-stage {
-  position: relative;
-  height: 196px;
+  display: grid;
+  place-items: center;
+  min-height: 180px;
   overflow: hidden;
-  isolation: isolate;
-  perspective: 420px;
+}
+.shuffle-pile {
+  position: relative;
+  width: 64px;
+  height: 96px;
+  animation: shuffle-swing 1050ms ease-in-out both;
 }
 .shuffle-card {
-  position: absolute; left: 50%; top: 44px; width: 62px; height: 93px;
-  display: grid; place-items: center;
-  border: 2px solid var(--gold-bright); border-radius: 8px;
-  color: var(--gold-bright); font-size: .72rem; font-weight: 900;
-  box-shadow: 0 3px 8px rgba(16, 22, 36, 0.35);
-  animation: riffle 720ms cubic-bezier(.35, .13, .35, 1) var(--delay) both;
-}
-@keyframes riffle {
-  0% { transform: translateX(-50%) translateY(calc(var(--depth) * -.38px)); }
-  24%, 35% { transform: translateX(calc(-50% + var(--side) * clamp(46px, 19vw, 104px))) translateY(calc(var(--depth) * -.45px)) rotate(calc(var(--side) * 16deg)); }
-  55% { transform: translateX(calc(-50% + var(--side) * 32px)) translateY(-23px) rotate(calc(var(--side) * 8deg)) rotateX(-24deg); }
-  72% { transform: translateX(-50%) translateY(calc(var(--depth) * -.45px)) rotate(calc(var(--side) * 3deg)); }
-  100% { transform: translateX(-50%) translateY(calc(var(--depth) * -.38px)); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .shuffle-card { animation: none; transform: translateX(-50%) translateY(calc(var(--depth) * -.38px)); }
-}
-
-/* The card backs sit in two concentric rings. */
-.deck-wheel {
-  position: relative;
-  container-type: inline-size;
-  isolation: isolate;
-  width: min(100%, 420px);
-  aspect-ratio: 1;
-  margin: 12px auto 24px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #e2d5f8, #f7f4ff 72%);
-}
-.deck-ring {
   position: absolute;
   inset: 0;
-  pointer-events: none;
-  animation: deck-spin 54s linear infinite;
-}
-.deck-ring.outer { --radius: 42cqi; }
-.deck-ring.inner {
-  --radius: 26cqi;
-  animation-duration: 40s;
-  animation-direction: reverse;
-}
-.deck-wheel:focus-within .deck-ring { animation-play-state: paused; }
-@media (hover: hover) {
-  .deck-wheel:hover .deck-ring { animation-play-state: paused; }
-}
-@keyframes deck-spin { to { transform: rotate(1turn); } }
-
-button.deck-card {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 6.5cqi;
-  height: 10cqi;
-  min-height: 0;
-  padding: 0;
-  pointer-events: auto;
+  display: grid;
+  place-items: center;
   border: 1px solid var(--gold-bright);
-  border-radius: 4px;
+  border-radius: 7px;
+  color: var(--gold-bright);
   box-shadow: 0 2px 5px #141a3455;
-  transform: translate(-50%, -50%) rotate(var(--angle)) translateY(calc(-1 * var(--radius)));
+  transform: translateY(calc(var(--depth) * -.6px));
+}
+@keyframes shuffle-swing {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  16% { transform: translateX(clamp(-100px, -21vw, -48px)) rotate(-22deg); }
+  36% { transform: translateX(clamp(48px, 21vw, 100px)) rotate(22deg); }
+  56% { transform: translateX(clamp(-84px, -17vw, -40px)) rotate(-17deg); }
+  76% { transform: translateX(clamp(32px, 14vw, 68px)) rotate(13deg); }
+  91% { transform: translateX(-14px) rotate(-5deg); }
+}
+.deck-spread {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+  gap: 6px;
+  max-width: 640px;
+  margin: 14px auto 24px;
+}
+button.deck-card {
+  min-height: 44px;
+  aspect-ratio: 2 / 3;
+  padding: 0;
+  border: 1px solid var(--gold-bright);
+  border-radius: 5px;
+  box-shadow: 0 2px 5px #141a3455;
 }
 button.deck-card:hover:not(:disabled),
 button.deck-card:focus-visible {
-  z-index: 1;
-  background-color: #262a48;
   border-color: var(--gold-bright);
   outline: 2px solid var(--purple);
-  outline-offset: 2px;
-}
-button.deck-card:active:not(:disabled) {
-  transform: translate(-50%, -50%) rotate(var(--angle)) translateY(calc(-1 * var(--radius))) scale(.94);
-}
-.deck-center {
-  position: absolute;
-  inset: 42%;
-  display: grid;
-  place-items: center;
-  pointer-events: none;
-  border: 1px solid var(--gold);
-  border-radius: 50%;
-  color: var(--purple-deep);
-  background: #fff9e8;
-  font-weight: 800;
+  outline-offset: 1px;
 }
 @media (prefers-reduced-motion: reduce) {
-  .deck-ring { animation: none; }
+  .shuffle-pile { animation: none; }
   .deck-card, .tarot-card-inner { transition: none !important; }
 }
 
