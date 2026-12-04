@@ -151,29 +151,6 @@ function createFullTarotCard(cardIdx, { startFlipped = false } = {}) {
   return scene;
 }
 
-function createCardSizer(container) {
-  const wrapper = document.createElement('div');
-  wrapper.className = 'card-measurement';
-  wrapper.inert = true;
-
-  const stack = document.createElement('div');
-  stack.className = 'card-measurement-stack';
-  wrapper.append(stack);
-  container.append(wrapper);
-
-  const updateHeight = () => {
-    const height = Math.ceil(stack.getBoundingClientRect().height);
-    if (height > 0) container.style.setProperty('--card-height', `${height}px`);
-  };
-  new ResizeObserver(updateHeight).observe(stack);
-
-  return cards => {
-    stack.innerHTML = cards.map(tarotFrontMarkup).join('');
-    if (cards.length) updateHeight();
-    else container.style.removeProperty('--card-height');
-  };
-}
-
 function setCardFace(scene, showBack) {
   const front = scene.querySelector('.tarot-front');
   const flip = scene.querySelector('.tarot-flip');
@@ -315,10 +292,8 @@ function openResult() {
     slot.append(card);
     cards.append(slot);
   }
-  resultCardsEl.classList.toggle('single-card-result', drawn.length === 1);
   resultCardsEl.replaceChildren(cards);
   show('result');
-  sizeResultCards(drawn.length === 3 ? drawn.map(index => CARDS[index]) : []);
   byId('result-title').focus({ preventScroll: true });
 }
 
@@ -381,6 +356,4 @@ shuffleBtn.onclick = shuffle;
 
 byId('gallery-search').addEventListener('input', renderGallery);
 byId('gallery-nak').addEventListener('change', renderGallery);
-createCardSizer(document.querySelector('main'))(CARDS);
-const sizeResultCards = createCardSizer(byId('result'));
 initGalleryFilters();
