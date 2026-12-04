@@ -93,24 +93,30 @@ button.deck-card:disabled { opacity: .2; }
   91% { transform: translateX(-14px) rotate(-5deg); }
 }
 .deck-spread {
-  display: flex;
-  flex-wrap: nowrap;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   max-width: 640px;
-  margin: 14px auto 24px;
-  padding: 8px 8px 12px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scroll-padding-inline: 8px;
+  margin: 14px auto 20px;
+  padding: 4px;
 }
 button.deck-card {
-  flex: 0 0 68px;
-  height: 102px;
+  width: calc(100% + 10px);
+  min-width: 0;
+  height: clamp(72px, 19vw, 106px);
   padding: 0;
   border: 1px solid var(--gold-bright);
   border-radius: 5px;
   box-shadow: 0 2px 5px #141a3455;
 }
-button.deck-card + .deck-card { margin-inline-start: -24px; }
+button.deck-card:last-child { width: 100%; }
+button.deck-packet {
+  width: calc(100% + 5px);
+  color: var(--gold-bright);
+  box-shadow: inset 0 -5px #181f32, inset 0 -6px var(--gold), 0 2px 5px #141a3455;
+  text-shadow: 0 1px 4px #111726, 0 0 4px #111726;
+}
+#deck-overview { display: block; margin: 0 auto; }
 button.deck-card:hover:not(:disabled),
 button.deck-card:focus-visible {
   border-color: var(--gold-bright);
