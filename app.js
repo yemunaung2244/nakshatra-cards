@@ -97,7 +97,7 @@ function createFullTarotCard(cardIdx, { startFlipped = false } = {}) {
     <div class="tarot-card-inner">
       <article class="tarot-face tarot-front${isWhite ? ' is-white-border' : ''}"
         style="--tibetan-border:${nak.tibetanStyle.hex}; --tibetan-accent:${nak.tibetanStyle.accent}; --benefic-bg:${nak.bgStyle.bg};">
-        <div class="tarot-canvas">
+        <div class="tarot-canvas" tabindex="0" role="region" aria-label="ကတ်အဟော">
           <div class="tarot-head">
             <span class="tarot-code">${esc(card.code)}</span>
             <span class="tarot-serial">ကတ် #${esc(card.serialMy)}</span>
@@ -138,17 +138,19 @@ function createFullTarotCard(cardIdx, { startFlipped = false } = {}) {
     <button type="button" class="tarot-flip" aria-label="နက္ခတ်ကတ် လှန်ရန်"></button>
   `;
 
-  const flip = scene.querySelector('.tarot-flip');
   setCardFace(scene, startFlipped);
-  flip.onclick = () => setCardFace(scene, !scene.classList.contains('is-flipped'));
+  scene.onclick = () => setCardFace(scene, !scene.classList.contains('is-flipped'));
   return scene;
 }
 
 function setCardFace(scene, showBack) {
+  const front = scene.querySelector('.tarot-front');
+  const flip = scene.querySelector('.tarot-flip');
+  if (showBack && front.contains(document.activeElement)) flip.focus({ preventScroll: true });
   scene.classList.toggle('is-flipped', showBack);
-  scene.querySelector('.tarot-front').inert = showBack;
+  front.inert = showBack;
   scene.querySelector('.tarot-back').inert = !showBack;
-  scene.querySelector('.tarot-flip').setAttribute('aria-pressed', String(showBack));
+  flip.setAttribute('aria-pressed', String(showBack));
 }
 
 function renderDeck() {
@@ -285,7 +287,6 @@ function openResult() {
     slot.append(card);
     cards.append(slot);
   }
-  resultCardsEl.classList.toggle('single-result', drawn.length === 1);
   resultCardsEl.replaceChildren(cards);
   show('result');
   byId('result-title').focus({ preventScroll: true });

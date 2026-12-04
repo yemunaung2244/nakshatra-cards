@@ -164,22 +164,24 @@ button.deck-card:active:not(:disabled) {
 #result-cards, #gallery-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  justify-items: center;
   gap: 16px;
   margin: 14px 0;
 }
-#result-cards.single-result {
-  grid-template-columns: minmax(0, 420px);
-  justify-content: center;
+#result-cards > section {
+  width: min(100%, 340px);
 }
 
 .tarot-card-scene {
   position: relative;
   perspective: 1200px;
-  width: 100%;
+  width: min(100%, 340px);
+  aspect-ratio: 17 / 26;
+  cursor: pointer;
 }
 .tarot-card-inner {
-  position: relative;
-  width: 100%;
+  position: absolute;
+  inset: 0;
   transition: transform .6s cubic-bezier(.22, .61, .36, 1);
   transform-style: preserve-3d;
 }
@@ -194,7 +196,8 @@ button.deck-card:active:not(:disabled) {
 
 /* Front: Tibetan Border + Benefic Background + All Card Text */
 .tarot-front {
-  position: relative;
+  position: absolute;
+  inset: 0;
   padding: 10px;
   background: var(--tibetan-border, #1d63b8);
   border: 2px solid var(--tibetan-accent, #134585);
@@ -213,9 +216,13 @@ button.deck-card:active:not(:disabled) {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  min-height: 440px;
+  height: 100%;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
   color: #182738;
 }
+.tarot-canvas > * { flex-shrink: 0; }
+.tarot-canvas:focus-visible { outline: 2px solid var(--purple); }
 .tarot-head {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
   padding-bottom: 8px;
@@ -290,6 +297,7 @@ button.tarot-flip {
   z-index: 1;
   inset: 0;
   width: 100%;
+  pointer-events: none;
   padding: 0;
   background: transparent;
   border: 0;
