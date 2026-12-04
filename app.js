@@ -203,6 +203,7 @@ function renderDeck() {
           const next = button.nextElementSibling;
           const focusTarget = next && !next.disabled ? next : grid.querySelector('button:not(:disabled)');
           focusTarget?.focus({ preventScroll: true });
+          focusTarget?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
         }
       }
     };
@@ -211,12 +212,13 @@ function renderDeck() {
 
   grid.classList.add('deck-spread');
   grid.replaceChildren(deck);
+  grid.scrollLeft = 0;
   updateDrawStatus();
 }
 
 function updateDrawStatus() {
   const total = DRAW_LIMITS[mode];
-  statusEl.textContent = `ကတ် ${toMyNum(drawn.length)} / ${toMyNum(total)} ရွေးပြီး · ${toMyNum(total - drawn.length)} ကတ် ထပ်ရွေးပါ။`;
+  statusEl.textContent = `ကတ် ${toMyNum(drawn.length)} / ${toMyNum(total)} ရွေးပြီး · ${toMyNum(total - drawn.length)} ကတ် ထပ်ရွေးပါ။ အတန်းကို ဘယ်ညာရွှေ့ပြီး ကတ်ရွေးနိုင်ပါတယ်။`;
 }
 
 function shuffle() {
