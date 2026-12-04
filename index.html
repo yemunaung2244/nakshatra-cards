@@ -5,70 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f7f4ff">
   <title>နက္ခတ်ကတ် (၁၀၈) ချပ်</title>
-  <link rel="stylesheet" href="style.css?v=2">
-  <script type="module" src="app.js?v=2"></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script type="module" src="app.js?v=3"></script>
 </head>
 <body>
   <main>
-    <!-- MENU SCREEN (Matches KPAstrology Tarot Layout) -->
-    <section id="menu">
-      <h2 class="mode-group-title">ကာလအလိုက် အဟော</h2>
-      <div class="modes calendar-modes">
-        <button type="button" data-mode="daily">နေ့စဉ်အဟော</button>
-        <button type="button" data-mode="weekly">အပတ်စဉ်အဟော</button>
-        <button type="button" data-mode="monthly">လစဉ်အဟော</button>
-        <button type="button" data-mode="yearly">နှစ်စဉ်အဟော</button>
-      </div>
-
-      <h2 class="mode-group-title">ကတ်ရွေးဟောစနစ်များ</h2>
-      <div class="modes">
-        <button type="button" data-mode="one">တစ်ကတ်ဟောစနစ်</button>
-        <button type="button" data-mode="three">၃ ကတ်ဟောစနစ်</button>
-        <button type="button" data-mode="twelve">၁၂ ကတ်ဟောစနစ်</button>
-        <button type="button" data-mode="question">သိလိုရာမေးစနစ်</button>
-        <button type="button" data-mode="yatra">တားရော့ယတြာ</button>
-        <button type="button" id="open-all-cards" class="browse-btn">ကတ် (၁၀၈) ချပ်လုံး</button>
-      </div>
-    </section>
-
-    <!-- SELECTION SCREEN (KPAstrology Riffle Shuffle + Rotating Wheel) -->
-    <section id="selection" hidden>
+    <section id="selection">
+      <h1>နက္ခတ်ကတ် (၁၀၈) ချပ်</h1>
       <div class="actions">
-        <button id="menu-back" type="button">ဖတ်နည်းများ</button>
-        <button id="reset" type="button">ပြန်မွှေမည်</button>
+        <button id="reset" type="button">ကတ်မွှေမည်</button>
+        <button id="open-all-cards" type="button">ကတ် (၁၀၈) ချပ်လုံး ကြည့်ရန်</button>
       </div>
-      <h2 id="mode-title"></h2>
-      <p id="selection-period" class="reading-period" hidden></p>
       <p id="status" role="status"></p>
-
-      <section id="picked" aria-label="ရွေးထားသော ကတ်များ"></section>
-
-      <div id="question-box" hidden>
-        <label for="question">သိချင်တဲ့အကြောင်း</label>
-        <textarea id="question" maxlength="300" rows="2" placeholder="မေးလိုသော အကြောင်းအရာကို ရေးပါ…"></textarea>
-      </div>
-
-      <button id="read-selected" type="button" class="primary-btn" hidden>ကတ်ဖွင့်ကြည့်မည်</button>
-      <section id="grid" aria-label="ရွေးချယ်နိုင်သော ကတ်များ"></section>
+      <section id="grid" aria-label="မှောက်ထားသော နက္ခတ်ကတ်များ"></section>
     </section>
 
-    <!-- RESULT SCREEN (Cards Only — All Text Inside Each Card) -->
     <section id="result" hidden>
       <div class="actions">
-        <button id="selection-back" type="button">ကတ်အသစ်ရွေးရန်</button>
-        <button id="result-home" type="button">ဖတ်နည်းများ</button>
-        <button id="result-flip-all" type="button">ရှေ့/နောက် လှန်ကြည့်ရန်</button>
+        <button id="selection-back" type="button">ကတ်အသစ်ဆွဲရန်</button>
       </div>
-      <h2 id="result-title">နက္ခတ်ကတ်</h2>
-      <p id="result-period" class="reading-period" hidden></p>
-      <p id="result-question" hidden></p>
+      <h2>ဆွဲထားသော နက္ခတ်ကတ်</h2>
       <section id="result-cards" aria-label="ရွေးချယ်ထားသော နက္ခတ်ကတ်များ"></section>
     </section>
 
     <!-- ALL 108 CARDS GALLERY -->
     <section id="gallery" hidden>
       <div class="actions">
-        <button id="gallery-home" type="button">ဖတ်နည်းများ</button>
+        <button id="gallery-home" type="button">ကတ်ဆွဲရန်</button>
         <button id="gallery-flip-all" type="button">နောက်ကျော (ရွှေဆနွင်းကွက်)</button>
       </div>
       <h2>နက္ခတ်ကတ် (၁၀၈) ချပ်လုံး</h2>

@@ -33,72 +33,10 @@ button:hover:not(:disabled) { background: #f3ecff; border-color: #bca8e3; }
 button:active:not(:disabled) { transform: scale(.985); }
 button:disabled { opacity: .55; cursor: default; }
 
-.primary-btn {
-  display: block;
-  width: 100%;
-  margin: 12px 0;
-  background: var(--purple);
-  border-color: var(--purple);
-  color: #fff;
-  min-height: 48px;
-  font-size: .98rem;
-}
-.primary-btn:hover:not(:disabled) { background: var(--purple-deep); border-color: var(--purple-deep); }
-
-/* Menu Page — Exact KPAstrology 2-column rounded grid */
-.mode-group-title {
-  margin: 20px 0 0;
-  font-size: 1.12rem;
-  color: var(--purple);
-}
-#menu .mode-group-title:first-child { margin-top: 6px; }
-.modes {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin: 12px 0 22px;
-}
-.modes button {
-  min-height: 82px;
-  border-radius: 16px;
-  font-size: 1rem;
-  font-weight: 750;
-  color: var(--purple-deep);
-  background: #fff;
-  border: 1.25px solid #d5c7eb;
-  box-shadow: 0 1px 3px rgba(56, 38, 111, 0.04);
-}
-.calendar-modes button {
-  min-height: 68px;
-  border-color: #cbbbe8;
-  background: #fdfaff;
-}
-.modes .browse-btn {
-  border-style: dashed;
-  background: #faf6ff;
-  color: var(--purple);
-}
-
-/* Actions & Status */
+h1 { margin: 0 0 14px; color: var(--purple-deep); font-size: 1.5rem; }
 .actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 16px; }
-.reading-period {
-  width: fit-content; max-width: 100%; padding: 6px 12px;
-  border: 1px solid #ddd0f5; border-radius: 10px;
-  background: #fff; color: var(--purple); font-weight: 700; font-size: .9rem;
-}
 #status { color: #3d335c; font-weight: 600; }
 .status-muted { color: #645c75; font-size: .88rem; }
-
-#question-box { margin: 12px 0; }
-#question-box label { display: block; font-weight: 700; color: var(--purple-deep); font-size: .92rem; }
-#question-box textarea {
-  display: block; width: 100%; font: inherit; margin: 8px 0; padding: 10px 12px;
-  border: 1px solid var(--border); border-radius: 12px; background: #fff; color: #242039;
-}
-#result-question {
-  text-align: center; font-weight: 750; overflow-wrap: anywhere;
-  white-space: pre-wrap; margin: 12px 0; color: var(--purple-deep);
-}
 
 /* =========================================================
    GOLDEN SANWIN DIAMOND LATTICE (ရွှေရောင် ဆနွင်းအကွက်)
@@ -111,7 +49,7 @@ button:disabled { opacity: .55; cursor: default; }
   background-size: 28px 28px, 100% 100%;
 }
 
-/* Riffle Shuffle Animation (Exact KPAstrology timing & motion) */
+/* Riffle shuffle */
 .shuffle-stage {
   position: relative;
   height: 196px;
@@ -125,7 +63,7 @@ button:disabled { opacity: .55; cursor: default; }
   border: 2px solid var(--gold-bright); border-radius: 8px;
   color: var(--gold-bright); font-size: .72rem; font-weight: 900;
   box-shadow: 0 3px 8px rgba(16, 22, 36, 0.35);
-  animation: riffle 2250ms cubic-bezier(.35, .13, .35, 1) var(--delay) both;
+  animation: riffle 720ms cubic-bezier(.35, .13, .35, 1) var(--delay) both;
 }
 @keyframes riffle {
   0% { transform: translateX(-50%) translateY(calc(var(--depth) * -.38px)); }
@@ -138,79 +76,46 @@ button:disabled { opacity: .55; cursor: default; }
   .shuffle-card { animation: none; transform: translateX(-50%) translateY(calc(var(--depth) * -.38px)); }
 }
 
-/* Rotating Dual-Ring Tarot Wheel (Exact KPAstrology wheel for 108 cards) */
-#grid.wheel {
-  display: block;
+/* Face-down cards overlap in shallow fans. */
+.deck-spread {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.deck-fan {
+  display: flex;
+  justify-content: center;
+  padding: 17px 10px 22px;
+  isolation: isolate;
+  border-radius: 16px;
+  background: #ece5f8;
+}
+.deck-card {
   position: relative;
-  width: min(94vw, 390px);
-  height: min(94vw, 390px);
-  margin: 14px auto;
-  border-radius: 50%;
-  background: radial-gradient(circle, #efe8ff 0%, #f7f4ff 68%, transparent 72%);
-}
-.wheel-ring {
-  position: absolute; inset: 0; transform-origin: center center; pointer-events: none;
-}
-.wheel-ring.outer { animation: wheel-spin 46s linear infinite; }
-.wheel-ring.inner { animation: wheel-spin-reverse 34s linear infinite; }
-.wheel-center {
-  position: absolute; left: 50%; top: 50%; width: 58px; height: 58px;
-  transform: translate(-50%, -50%); border-radius: 50%;
-  display: grid; place-items: center; text-align: center;
-  border: 2px solid var(--gold-bright); color: var(--gold-bright);
-  font-size: .84rem; font-weight: 900;
-  box-shadow: 0 4px 14px rgba(20, 26, 44, 0.4);
-  pointer-events: none;
-}
-#grid.wheel .back {
-  position: absolute; left: 50%; top: 50%;
-  width: 30px; height: 46px; min-height: 0; padding: 0;
-  display: grid; place-items: center;
-  border-radius: 5px; border: 1.5px solid var(--gold-bright);
-  color: var(--gold-bright); font-size: .56rem; font-weight: 800;
-  box-shadow: 0 2px 5px rgba(16, 22, 36, 0.35);
-  pointer-events: auto;
-  transition: opacity .2s, transform .2s;
-}
-#grid.wheel .back:disabled { opacity: .14; pointer-events: none; }
-@keyframes wheel-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-@keyframes wheel-spin-reverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
-@media (prefers-reduced-motion: reduce) {
-  .wheel-ring.outer, .wheel-ring.inner { animation: none; }
-}
-
-/* Picked mini-preview row (above wheel) */
-#picked {
-  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 12px 0;
-}
-.picked-mini {
-  flex: 0 1 clamp(104px, 30%, 155px);
-  margin: 0; padding: 6px; border-radius: 12px; background: #fff;
-  border: 1px solid #e1d8f2; text-align: center; cursor: pointer;
-}
-.picked-mini-card {
-  border-radius: 9px; padding: 5px;
-  background: var(--tibetan-border, #1d63b8);
-  border: 1.5px solid var(--tibetan-accent, #134585);
-}
-.picked-mini-card.is-white-border {
-  background: linear-gradient(135deg, #ffffff 0%, #eaf0f5 100%);
-  border-color: #96a8b8;
-}
-.picked-mini-inner {
-  border-radius: 6px; padding: 10px 6px;
-  background: var(--benefic-bg, #fff);
+  flex: 0 0 10%;
+  min-width: 0;
+  min-height: 48px;
   aspect-ratio: 2 / 3;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
-  border: 1px solid rgba(20, 30, 50, 0.14);
+  padding: 0;
+  border: 1px solid var(--gold-bright);
+  border-radius: 5px;
+  box-shadow: 0 3px 7px #141a3455;
+  transform: translateY(var(--drop)) rotate(var(--tilt));
 }
-.picked-mini-code {
-  display: inline-block; padding: 2px 9px; border-radius: 999px;
-  background: #142e45; color: var(--gold-bright); font-size: .86rem; font-weight: 900;
+.deck-card + .deck-card { margin-inline-start: -2%; }
+.deck-card:hover:not(:disabled),
+.deck-card:focus-visible {
+  z-index: 1;
+  background-color: #262a48;
+  border-color: var(--gold-bright);
+  outline: 2px solid var(--purple);
+  outline-offset: 2px;
+  transform: translateY(-8px) rotate(var(--tilt));
 }
-.picked-mini-nak { font-size: .82rem; font-weight: 850; color: #142e45; line-height: 1.35; }
-.picked-mini-pada { font-size: .72rem; font-weight: 750; color: var(--purple); }
-.picked-mini figcaption { margin-top: 5px; font-size: .76rem; color: var(--purple); font-weight: 700; }
+@media (prefers-reduced-motion: reduce) {
+  .deck-card, .tarot-card-inner { transition: none !important; }
+}
 
 /* =========================================================
    FULL TAROT CARD (FRONT WITH ALL TEXT + GOLDEN SANWIN BACK)
@@ -221,27 +126,9 @@ button:disabled { opacity: .55; cursor: default; }
   gap: 16px;
   margin: 14px 0;
 }
-#result-cards.is-single {
+#result-cards {
   grid-template-columns: minmax(0, 420px);
   justify-content: center;
-}
-
-.card-slot {
-  display: grid;
-  gap: 6px;
-  align-content: start;
-}
-.card-slot-caption {
-  text-align: center;
-  font-size: .86rem;
-  font-weight: 800;
-  color: var(--purple);
-  background: #fff;
-  border: 1px solid #e1d8f2;
-  border-radius: 999px;
-  padding: 3px 12px;
-  width: fit-content;
-  margin-inline: auto;
 }
 
 .tarot-card-scene {
@@ -415,6 +302,5 @@ button:disabled { opacity: .55; cursor: default; }
 
 @media (max-width: 560px) {
   .gallery-filters { grid-template-columns: 1fr; }
-  .modes button { min-height: 74px; font-size: .95rem; }
   .calendar-modes button { min-height: 62px; }
 }
