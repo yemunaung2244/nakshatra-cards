@@ -86,6 +86,28 @@ function show(screenId) {
   window.scrollTo(0, 0);
 }
 
+// The symbol sheets follow the deck's nakshatra order, in three 3×3 grids.
+const NAKSHATRA_SYMBOL_NAMES = [
+  'မြင်းခေါင်းပုံ', 'အမျိုးသမီးပုံ', 'စပါးပုံ',
+  'ငါးပုံ', 'သမင်ခေါင်းပုံ', 'မျက်လုံးနှင့် မျက်ရည်စက်ပုံ',
+  'လေးနှင့်မြားပုံ', 'ကြာပန်းပုံ', 'မြွေပုံ',
+  'အမိုးပါ ပလ္လင်ပုံ', 'ညောင်ပင်ပုံ', 'ကုတင်နောက်ပိုင်းပုံ',
+  'လက်ဝါးပုံ', 'ပုလဲလုံးပုံ', 'ကြက်ဖခေါင်းပုံ',
+  'မုခ်ပေါက်ပုံ', 'အိုးထိန်းစက်ပုံ', 'နားဆွဲပုံ',
+  'သစ်မြစ်ပုံ', 'ယပ်တောင်ပုံ', 'ခြေရာပုံ',
+  'မြားပုံ', 'စက်ဝိုင်းပုံ', 'ထီးပုံ',
+  'ဓားရှည်ပုံ', 'ကလေးနှစ်ယောက်ပုံ', 'ငါးနှစ်ကောင်ပုံ',
+];
+
+function nakshatraSymbolMarkup(nakIndex) {
+  const index = nakIndex - 1;
+  const sheet = Math.floor(index / 9) + 1;
+  const column = index % 3;
+  const row = Math.floor(index % 9 / 3);
+  return `<span class="nakshatra-symbol" role="img" aria-label="${NAKSHATRA_SYMBOL_NAMES[index]}"
+    style="background-image: url('assets/nakshatra/symbols-${sheet}.jpg'); background-position: ${column * 50}% ${row * 50}%;"></span>`;
+}
+
 function tarotFrontMarkup(card) {
   const nak = getNak(card.nakIndex);
   const isWhite = nak.tibetanColor === 'အဖြူရောင်';
@@ -96,13 +118,14 @@ function tarotFrontMarkup(card) {
     <div class="tarot-canvas">
       <div class="tarot-head">
         <span class="tarot-code">${esc(card.code)}</span>
-        <span class="tarot-serial">ကတ် #${esc(card.serialMy)}</span>
       </div>
 
       <div class="tarot-title-wrap">
         <h3 class="tarot-nak">${esc(card.nakName)}</h3>
         <span class="tarot-pada">${esc(card.padaName)}</span>
       </div>
+
+      ${nakshatraSymbolMarkup(card.nakIndex)}
 
       <div class="tarot-section is-pada">
         <span class="tarot-section-label">✦ ${esc(card.padaName)} အဟော</span>
