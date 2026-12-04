@@ -230,6 +230,15 @@ button.deck-card:is(:focus-visible, :active):not(:disabled) .deck-card-back {
   overflow-wrap: anywhere;
   color: #182738;
 }
+.single-card-result .tarot-card-scene,
+.single-card-result .tarot-canvas {
+  height: auto;
+}
+.single-card-result .tarot-card-inner,
+.single-card-result .tarot-front {
+  position: relative;
+  inset: auto;
+}
 .tarot-canvas > * { flex-shrink: 0; }
 .tarot-head {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;

@@ -309,6 +309,7 @@ function openResult() {
     slot.append(card);
     cards.append(slot);
   }
+  resultCardsEl.classList.toggle('single-card-result', drawn.length === 1);
   resultCardsEl.replaceChildren(cards);
   show('result');
   byId('result-title').focus({ preventScroll: true });
